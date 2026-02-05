@@ -18,10 +18,6 @@ def call(which: str, response: Response):
         response.status_code = 200
         return {"which": which, "ok": True}
 
-    # simulate rate limiting sometimes
-    if random.random() < 0.2:
-        response.status_code = 429
-        return {"which": which, "ok": False, "reason": "rate_limited"}
 
     response.status_code = 500
     return {"which": which, "ok": False, "reason": "server_error"}
